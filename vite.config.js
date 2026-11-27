@@ -225,6 +225,13 @@ function serveLocalMedia() {
 
         // Write Cloudflare Pages SPA _redirects
         fs.writeFileSync(path.join(distDir, '_redirects'), '/api/* /api/:splat 200\n/* /index.html 200\n', 'utf8');
+
+        // Remove any .zip files in dist/ so Cloudflare Pages 25 MiB per-file limit is never exceeded
+        for (const entry of fs.readdirSync(distDir)) {
+          if (entry.toLowerCase().endsWith('.zip')) {
+            fs.unlinkSync(path.join(distDir, entry));
+          }
+        }
       } catch {
         // Ignore post-build copy errors
       }
