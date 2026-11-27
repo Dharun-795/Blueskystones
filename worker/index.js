@@ -32,3 +32,4 @@ export default {
     return new Response('Blue Sky Stones Email Worker Active', { status: 200 });
   }
 };
+
