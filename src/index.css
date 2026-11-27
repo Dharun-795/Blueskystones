@@ -287,7 +287,6 @@ button, input, select, textarea {
 }
 
 .btn-gold:hover {
-  background: #EAC8A;
   background: linear-gradient(135deg, #F0BC42 0%, #E0A82E 100%);
   color: var(--midnight-navy);
   transform: translateY(-1px);
