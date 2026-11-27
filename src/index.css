@@ -1196,10 +1196,13 @@ button, input, select, textarea {
     transition: none !important;
   }
 
-  [data-floo-hero-content] {
+  [data-floo-hero-content],
+  [data-floo-hero-content] * ,
+  .floo-hero-item {
     opacity: 1 !important;
     filter: none !important;
     transform: none !important;
+    animation: none !important;
   }
 
   .floo-scroll-hint {
