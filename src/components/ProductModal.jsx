@@ -116,7 +116,7 @@ export default function ProductModal({ item, onClose }) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          minHeight: '320px',
+          minHeight: '220px',
           maxHeight: '68vh',
           overflow: 'hidden'
         }}>

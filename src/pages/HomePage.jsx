@@ -68,6 +68,7 @@ export default function HomePage() {
       {/* SIGNATURE HERO GRADIENT (#0B1F4B -> #1F4FA3 60% -> #6FA3E0) OVER 3 GRANITE WALLPAPERS */}
       <section
         data-floo-hero="true"
+        className="home-hero-section"
         style={{
           backgroundColor: '#0B1F4B',
           color: '#F7F5F0',
@@ -104,19 +105,19 @@ export default function HomePage() {
         <div
           data-floo-hero-content="true"
           className="container"
-          style={{ textAlign: 'center', maxWidth: '980px', position: 'relative', zIndex: 2, willChange: 'transform' }}
+          style={{ textAlign: 'center', maxWidth: '980px', position: 'relative', zIndex: 2 }}
         >
 
           <h1
-            className="floo-hero-item"
+            className="floo-hero-item home-hero-title"
             style={{
               '--floo-delay': '60ms',
               fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(2.3rem, 4.5vw, 3.5rem)',
+              fontSize: 'clamp(1.75rem, 4.5vw, 3.5rem)',
               fontWeight: 900,
               letterSpacing: '-0.025em',
-              lineHeight: 1.16,
-              marginBottom: '20px',
+              lineHeight: 1.18,
+              marginBottom: '16px',
               color: '#F7F5F0'
             }}
           >
@@ -124,14 +125,14 @@ export default function HomePage() {
           </h1>
 
           <p
-            className="floo-hero-item"
+            className="floo-hero-item home-hero-subtitle"
             style={{
               '--floo-delay': '160ms',
-              fontSize: 'clamp(1rem, 1.8vw, 1.15rem)',
+              fontSize: 'clamp(0.92rem, 1.8vw, 1.15rem)',
               color: '#F7F5F0',
               maxWidth: '820px',
-              margin: '0 auto 34px',
-              lineHeight: 1.7,
+              margin: '0 auto 28px',
+              lineHeight: 1.65,
               fontWeight: 400
             }}
           >
@@ -141,7 +142,7 @@ export default function HomePage() {
           {/* Quick Search Bar */}
           <form
             onSubmit={handleSearch}
-            className="floo-hero-item"
+            className="floo-hero-item hero-search-form"
             style={{
               '--floo-delay': '260ms',
               maxWidth: '680px',
@@ -149,31 +150,35 @@ export default function HomePage() {
               display: 'flex',
               background: '#F7F5F0',
               borderRadius: '10px',
-              padding: '6px 6px 6px 18px',
+              padding: '6px 6px 6px 16px',
               boxShadow: '0 8px 25px rgba(11, 31, 75, 0.45)',
               alignItems: 'center',
               border: '1px solid #D9DCE3'
             }}
           >
-            <Search size={19} color="#1F4FA3" style={{ marginRight: '10px' }} />
-            <input 
-              type="text" 
-              placeholder="Search designs: Monuments, Slabs, Lanterns, Sculptures..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              style={{
-                flex: 1,
-                background: 'transparent',
-                fontSize: '0.95rem',
-                color: '#0B1F4B',
-                fontWeight: 500
-              }}
-            />
+            <div className="hero-search-input-wrap" style={{ display: 'flex', alignItems: 'center', flex: 1, width: '100%' }}>
+              <Search size={18} color="#1F4FA3" style={{ marginRight: '10px', flexShrink: 0 }} />
+              <input 
+                type="text" 
+                placeholder="Search Monuments, Slabs, Lanterns..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                style={{
+                  flex: 1,
+                  width: '100%',
+                  background: 'transparent',
+                  fontSize: '0.94rem',
+                  color: '#0B1F4B',
+                  fontWeight: 500
+                }}
+              />
+            </div>
             <button 
               type="submit" 
+              className="hero-search-btn"
               style={{
                 borderRadius: '7px',
-                padding: '11px 24px',
+                padding: '11px 22px',
                 background: '#1F4FA3',
                 color: '#FFFFFF',
                 fontWeight: 700,
@@ -181,9 +186,11 @@ export default function HomePage() {
                 cursor: 'pointer',
                 display: 'inline-flex',
                 alignItems: 'center',
+                justifyContent: 'center',
                 gap: '8px',
                 transition: 'all 0.2s ease',
-                boxShadow: '0 2px 10px rgba(31, 79, 163, 0.35)'
+                boxShadow: '0 2px 10px rgba(31, 79, 163, 0.35)',
+                flexShrink: 0
               }}
               onMouseEnter={(e) => { e.currentTarget.style.background = '#0B1F4B'; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = '#1F4FA3'; }}
@@ -193,7 +200,7 @@ export default function HomePage() {
           </form>
 
           {/* Popular Searches */}
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '45px', fontSize: '0.84rem' }}>
+          <div className="hero-popular-tags" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '34px', fontSize: '0.82rem' }}>
             <span style={{ fontWeight: 700, color: '#D9DCE3' }}>Popular:</span>
             {['Monuments', 'Lanterns', 'Bronze & Glass', 'Quartzite Slabs', 'Memorial Benches', 'Plaques'].map((tag, idx) => (
               <React.Fragment key={tag}>
@@ -204,7 +211,7 @@ export default function HomePage() {
                     background: 'transparent',
                     color: '#F7F5F0',
                     padding: '2px 4px',
-                    fontSize: '0.84rem',
+                    fontSize: '0.82rem',
                     fontWeight: 600,
                     cursor: 'pointer',
                     transition: 'color 0.15s ease'
@@ -219,35 +226,39 @@ export default function HomePage() {
           </div>
 
           {/* Metric Stats Banner - Midnight Navy & Sky Granite Glass Cards */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-            gap: '16px',
-            textAlign: 'left'
-          }}>
+          <div
+            className="hero-stats-grid"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(195px, 1fr))',
+              gap: '14px',
+              textAlign: 'left'
+            }}
+          >
             {[
-              { icon: <Landmark size={22} />, value: `${ALL_PRODUCTS.length}+`, label: 'Crafted Designs' },
-              { icon: <Layers size={22} />, value: `${CATALOG.length} Divisions`, label: 'Segregated Categories' },
-              { icon: <ShieldCheck size={22} />, value: '100% Export', label: 'Quality Standards' },
-              { icon: <Truck size={22} />, value: 'On-Time', label: 'Global Delivery' }
+              { icon: <Landmark size={20} />, value: `${ALL_PRODUCTS.length}+`, label: 'Crafted Designs' },
+              { icon: <Layers size={20} />, value: `${CATALOG.length} Divisions`, label: 'Segregated Categories' },
+              { icon: <ShieldCheck size={20} />, value: '100% Export', label: 'Quality Standards' },
+              { icon: <Truck size={20} />, value: 'On-Time', label: 'Global Delivery' }
             ].map((stat) => (
               <div
                 key={stat.label}
+                className="hero-stat-card"
                 style={{
                   background: 'rgba(11, 31, 75, 0.78)',
                   border: '1px solid rgba(111, 163, 224, 0.4)',
                   borderRadius: '10px',
-                  padding: '16px',
+                  padding: '14px',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '14px',
+                  gap: '12px',
                   backdropFilter: 'blur(8px)',
                   boxShadow: '0 4px 16px rgba(11, 31, 75, 0.35)'
                 }}
               >
-                <div style={{
-                  width: '42px',
-                  height: '42px',
+                <div className="hero-stat-icon" style={{
+                  width: '38px',
+                  height: '38px',
                   borderRadius: '8px',
                   background: 'rgba(31, 79, 163, 0.35)',
                   color: '#6FA3E0',
@@ -259,9 +270,9 @@ export default function HomePage() {
                 }}>
                   {stat.icon}
                 </div>
-                <div>
-                  <strong style={{ display: 'block', fontSize: '1.3rem', fontWeight: 800, color: '#F7F5F0' }}>{stat.value}</strong>
-                  <span style={{ fontSize: '0.8rem', color: '#D9DCE3' }}>{stat.label}</span>
+                <div style={{ minWidth: 0 }}>
+                  <strong className="hero-stat-val" style={{ display: 'block', fontSize: '1.18rem', fontWeight: 800, color: '#F7F5F0', lineHeight: 1.2 }}>{stat.value}</strong>
+                  <span className="hero-stat-lbl" style={{ fontSize: '0.76rem', color: '#D9DCE3', display: 'block' }}>{stat.label}</span>
                 </div>
               </div>
             ))}
@@ -305,14 +316,15 @@ export default function HomePage() {
       </section>
 
       {/* ABOUT BLUE SKY STONES SECTION (REAL IMAGE ON LEFT, CONTENT ON RIGHT) */}
-      <section style={{ padding: '60px 0 25px', backgroundColor: '#F7F5F0' }}>
+      <section className="home-section-pad" style={{ padding: '60px 0 25px', backgroundColor: '#F7F5F0' }}>
         <div className="container">
           <div
             data-floo-reveal="true"
+            className="home-about-card"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-              gap: '32px',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+              gap: '28px',
               alignItems: 'stretch',
               background: '#FFFFFF',
               borderRadius: '20px',
@@ -323,10 +335,10 @@ export default function HomePage() {
           >
             
             {/* Left Column: Full-Height Real Monument Photograph (No Corner Inset, No Blank Space) */}
-            <div style={{
+            <div className="home-about-photo" style={{
               borderRadius: '14px',
               overflow: 'hidden',
-              minHeight: '380px',
+              minHeight: '340px',
               height: '100%',
               boxShadow: '0 8px 24px rgba(11, 31, 75, 0.12)',
               border: '1px solid #D9DCE3',
@@ -349,58 +361,58 @@ export default function HomePage() {
               <div style={{
                 position: 'absolute',
                 inset: 'auto 0 0 0',
-                background: 'linear-gradient(0deg, rgba(11, 31, 75, 0.88) 0%, rgba(11, 31, 75, 0) 100%)',
-                padding: '28px 20px 16px',
+                background: 'linear-gradient(0deg, rgba(11, 31, 75, 0.9) 0%, rgba(11, 31, 75, 0) 100%)',
+                padding: '26px 16px 14px',
                 color: '#F7F5F0'
               }}>
-                <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#E0A82E', textTransform: 'uppercase', letterSpacing: '1.2px' }}>
+                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#E0A82E', textTransform: 'uppercase', letterSpacing: '1.1px' }}>
                   Authentic Factory Craftsmanship
                 </div>
-                <div style={{ fontSize: '0.94rem', fontWeight: 700, color: '#F7F5F0' }}>
+                <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#F7F5F0', lineHeight: 1.3 }}>
                   Two-Tone Polished Granite & Hand-Carved Leaf Relief
                 </div>
               </div>
             </div>
 
             {/* Right Column: About Content */}
-            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '8px 6px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '4px 2px' }}>
               <div style={{
-                fontSize: '0.78rem',
+                fontSize: '0.75rem',
                 fontWeight: 800,
                 textTransform: 'uppercase',
-                letterSpacing: '1.8px',
+                letterSpacing: '1.6px',
                 color: '#1F4FA3',
-                marginBottom: '10px'
+                marginBottom: '8px'
               }}>
                 About Blue Sky Stones • Est. 2019
               </div>
 
               <h2 style={{
                 fontFamily: 'var(--font-heading)',
-                fontSize: 'clamp(1.75rem, 3vw, 2.25rem)',
+                fontSize: 'clamp(1.4rem, 3vw, 2.2rem)',
                 fontWeight: 800,
                 color: '#0B1F4B',
-                lineHeight: 1.24,
-                marginBottom: '16px',
+                lineHeight: 1.25,
+                marginBottom: '14px',
                 letterSpacing: '-0.02em'
               }}>
                 Crafting Timeless Granite Memorials & Architectural Stone from South India
               </h2>
 
               <p style={{
-                fontSize: '0.98rem',
+                fontSize: '0.94rem',
                 color: '#2A2D34',
-                lineHeight: 1.7,
-                marginBottom: '14px'
+                lineHeight: 1.65,
+                marginBottom: '12px'
               }}>
                 Founded in <strong>2019</strong> by <strong>Mr. P.R. Govindarajan</strong> in the granite hub of <strong>Tiruchengode, Tamil Nadu, India</strong>, Blue Sky Stones is a premier manufacturer and global exporter of natural granite monuments, multi-piece memorial ensembles, gang-saw slabs, turned vases, lanterns, and bespoke sculptures.
               </p>
 
               <p style={{
-                fontSize: '0.95rem',
+                fontSize: '0.92rem',
                 color: '#2A2D34',
-                lineHeight: 1.68,
-                marginBottom: '22px'
+                lineHeight: 1.65,
+                marginBottom: '20px'
               }}>
                 By combining direct South Indian quarry sourcing with precision CNC diamond bridge cutting and decades of traditional hand-carving artistry, we deliver weather-enduring monuments tailored to strict European, UK, US, and international standards.
               </p>
@@ -408,9 +420,9 @@ export default function HomePage() {
               {/* Key Highlights 2x2 Grid */}
               <div style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-                gap: '12px',
-                marginBottom: '26px'
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
+                gap: '10px',
+                marginBottom: '22px'
               }}>
                 {[
                   'Direct South Indian Quarry Sourcing',
@@ -424,7 +436,7 @@ export default function HomePage() {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '8px',
-                      fontSize: '0.88rem',
+                      fontSize: '0.84rem',
                       fontWeight: 700,
                       color: '#0B1F4B',
                       background: '#F7F5F0',
@@ -440,7 +452,7 @@ export default function HomePage() {
               </div>
 
               {/* CTA Buttons */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+              <div className="mobile-stack-btns" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
                 <Link to="/about" className="btn btn-primary-blue">
                   Read Our Full Story <ArrowRight size={15} />
                 </Link>
@@ -455,7 +467,7 @@ export default function HomePage() {
       </section>
 
       {/* SEGREGATED PRODUCT DIVISIONS - MARBLE WHITE (#F7F5F0) BACKGROUND */}
-      <section style={{ padding: '75px 0', backgroundColor: '#F7F5F0' }}>
+      <section className="home-section-pad" style={{ padding: '65px 0', backgroundColor: '#F7F5F0' }}>
         <div className="container">
           
           <div className="section-header text-center">
@@ -468,8 +480,8 @@ export default function HomePage() {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))',
-            gap: '20px'
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 275px), 1fr))',
+            gap: '18px'
           }}>
             {CATALOG.filter(c => c.id !== 'all_works').map(cat => {
               const previewImg = cat.items[0]?.path || '/assets/logo-emblem.jpg';
@@ -504,20 +516,20 @@ export default function HomePage() {
                     </span>
                   </div>
 
-                  <div style={{ padding: '18px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                    <div style={{ color: '#1F4FA3', marginBottom: '8px' }}>
+                  <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                    <div style={{ color: '#1F4FA3', marginBottom: '6px' }}>
                       {getCategoryIcon(cat.id)}
                     </div>
                     <h3 style={{
                       fontFamily: 'var(--font-heading)',
-                      fontSize: '1.15rem',
+                      fontSize: '1.1rem',
                       fontWeight: 800,
                       color: '#0B1F4B',
                       marginBottom: '6px'
                     }}>
                       {cat.name}
                     </h3>
-                    <p style={{ fontSize: '0.86rem', color: '#2A2D34', lineHeight: 1.55, marginBottom: '14px', flex: 1 }}>
+                    <p style={{ fontSize: '0.85rem', color: '#2A2D34', lineHeight: 1.55, marginBottom: '12px', flex: 1 }}>
                       {cat.description}
                     </p>
                     <span style={{
@@ -536,7 +548,7 @@ export default function HomePage() {
             })}
           </div>
 
-          <div style={{ textAlign: 'center', marginTop: '36px' }}>
+          <div style={{ textAlign: 'center', marginTop: '30px' }}>
             <Link to="/products" className="btn btn-primary-blue btn-lg">
               Browse Complete {ALL_PRODUCTS.length} Product Collection <ArrowRight size={15} />
             </Link>
@@ -546,9 +558,9 @@ export default function HomePage() {
       </section>
 
       {/* SPECIALIZED GRANITE FINISHES & WORKMANSHIP - IN SYNC WITH MARBLE WHITE THEME */}
-      <section style={{
+      <section className="home-section-pad" style={{
         backgroundColor: '#F7F5F0',
-        padding: '20px 0 45px'
+        padding: '15px 0 45px'
       }}>
         <div className="container">
           
@@ -562,8 +574,8 @@ export default function HomePage() {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(265px, 1fr))',
-            gap: '20px'
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+            gap: '18px'
           }}>
             {[
               {
@@ -632,17 +644,17 @@ export default function HomePage() {
                   </span>
                 </div>
 
-                <div style={{ padding: '18px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', flex: 1 }}>
                   <h3 style={{
                     fontFamily: 'var(--font-heading)',
-                    fontSize: '1.12rem',
+                    fontSize: '1.1rem',
                     fontWeight: 800,
                     marginBottom: '8px',
                     color: '#0B1F4B'
                   }}>
                     {card.title}
                   </h3>
-                  <p style={{ fontSize: '0.86rem', color: '#2A2D34', lineHeight: 1.6, marginBottom: '14px', flex: 1 }}>
+                  <p style={{ fontSize: '0.85rem', color: '#2A2D34', lineHeight: 1.6, marginBottom: '12px', flex: 1 }}>
                     {card.desc}
                   </p>
                   <span style={{
@@ -661,29 +673,29 @@ export default function HomePage() {
           </div>
 
           {/* Harmonized Project Inquiry Card */}
-          <div style={{
-            marginTop: '34px',
+          <div className="home-inquiry-banner" style={{
+            marginTop: '30px',
             background: '#FFFFFF',
             border: '1.5px solid #D9DCE3',
             borderRadius: '18px',
-            padding: '32px 36px',
+            padding: '28px 32px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
-            gap: '24px',
+            gap: '20px',
             boxShadow: '0 8px 24px rgba(11, 31, 75, 0.06)'
           }}>
             <div>
-              <h3 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: '6px', color: '#0B1F4B' }}>
+              <h3 style={{ fontSize: 'clamp(1.25rem, 2.5vw, 1.6rem)', fontWeight: 800, marginBottom: '6px', color: '#0B1F4B', lineHeight: 1.3 }}>
                 Have a Specific Memorial or Granite Project?
               </h3>
-              <p style={{ color: '#2A2D34', fontSize: '0.95rem', maxWidth: '580px', margin: 0 }}>
+              <p style={{ color: '#2A2D34', fontSize: '0.92rem', maxWidth: '580px', margin: 0 }}>
                 Contact Mr. P.R. Govindarajan directly for custom drawings, container load estimates, and worldwide dispatch schedules.
               </p>
             </div>
 
-            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            <div className="mobile-stack-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <Link to="/catalog" className="btn btn-outline-blue btn-lg">
                 View Official Catalogue
               </Link>

@@ -136,7 +136,7 @@ export function FlooScrollController() {
     let sT = window.scrollY;
     let sC = window.scrollY;
 
-    // 1. Bidirectional Damped Scroll Physics for Hero Wallpaper & Hero Copy (works on both scroll down AND scroll up)
+    // 1. Bidirectional Damped Scroll Physics for Hero Wallpaper (keeps hero text & content 100% visible and sharp)
     const updateHeroScroll = () => {
       sT = window.scrollY;
       sC += (sT - sC) * 0.14;
@@ -148,16 +148,14 @@ export function FlooScrollController() {
       const heroLayers = document.querySelectorAll('[data-floo-hero-bg]');
 
       if (heroSection) {
-        const progress = Math.min(1, Math.max(0, sC / 480));
+        const progress = Math.min(1, Math.max(0, sC / 520));
         const eased = 1 - Math.pow(1 - progress, 3);
 
+        // Keep top hero text, search bar, and stats 100% visible & crisp on both mobile and desktop
         if (heroContent) {
-          const liftY = -36 * eased;
-          const fadeOut = Math.max(0.15, 1 - eased * 0.85);
-          const blurPx = (eased * 6).toFixed(2);
-          heroContent.style.transform = `translate3d(0, ${liftY.toFixed(2)}px, 0)`;
-          heroContent.style.opacity = fadeOut.toFixed(3);
-          heroContent.style.filter = `blur(${blurPx}px)`;
+          heroContent.style.transform = 'none';
+          heroContent.style.opacity = '1';
+          heroContent.style.filter = 'none';
         }
         if (heroHint) {
           const hintOpacity = Math.max(0, 1 - progress * 4.5);
@@ -166,7 +164,7 @@ export function FlooScrollController() {
         heroLayers.forEach((layer) => {
           const isActive = layer.getAttribute('data-active') === 'true';
           const baseScale = isActive ? 1.02 : 1;
-          layer.style.transform = `scale(${(baseScale + 0.06 * eased).toFixed(4)})`;
+          layer.style.transform = `scale(${(baseScale + 0.05 * eased).toFixed(4)})`;
         });
       }
 
@@ -186,20 +184,24 @@ export function FlooScrollController() {
     window.addEventListener('scroll', onScroll, { passive: true });
     updateHeroScroll();
 
-    // 2. Continuous Bidirectional Scroll Reveal (Re-animates every time you scroll down OR scroll back up)
+    // 2. Continuous Bidirectional Scroll Reveal (Never hides any element that is partially on screen)
     const observedSet = new WeakSet();
     const io = new IntersectionObserver(
       (entries) => {
+        const vh = window.innerHeight;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('floo-revealed');
           } else {
-            // Reset when scrolled out of view (above or below viewport) so scrolling up or down re-plays the animation
-            entry.target.classList.remove('floo-revealed');
+            const rect = entry.boundingClientRect;
+            // Only reset when completely outside the viewport so content never vanishes while being read
+            if (rect.bottom < -24 || rect.top > vh + 24) {
+              entry.target.classList.remove('floo-revealed');
+            }
           }
         });
       },
-      { threshold: 0.06, rootMargin: '20px 0px -25px 0px' }
+      { threshold: 0, rootMargin: '40px 0px 40px 0px' }
     );
 
     const registerTargets = () => {

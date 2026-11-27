@@ -21,31 +21,31 @@ export default function AboutPage() {
       </section>
 
       {/* Main Story - Marble White (#F7F5F0) */}
-      <section style={{ padding: '85px 0', backgroundColor: '#F7F5F0' }}>
+      <section className="page-section-pad" style={{ padding: '75px 0', backgroundColor: '#F7F5F0' }}>
         <div className="container">
           
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '50px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+            gap: '36px',
             alignItems: 'center',
-            marginBottom: '70px'
+            marginBottom: '56px'
           }}>
             
             {/* Medallion / Founder Box - Midnight Navy & Charcoal Granite with Royal Gold Border */}
-            <div style={{
+            <div className="founder-card" style={{
               background: 'linear-gradient(135deg, #0B1F4B 0%, #2A2D34 100%)',
               borderRadius: '24px',
-              padding: '40px 30px',
+              padding: '34px 24px',
               color: '#F7F5F0',
               textAlign: 'center',
               boxShadow: '0 20px 40px rgba(11, 31, 75, 0.2)',
               border: '1px solid rgba(111, 163, 224, 0.3)'
             }}>
               <div style={{
-                width: '190px',
-                height: '190px',
-                margin: '0 auto 24px',
+                width: '150px',
+                height: '150px',
+                margin: '0 auto 20px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center'
@@ -54,19 +54,19 @@ export default function AboutPage() {
               </div>
 
               <blockquote style={{
-                fontSize: '1.05rem',
+                fontSize: '0.98rem',
                 fontStyle: 'italic',
                 color: '#F7F5F0',
                 lineHeight: 1.65,
-                marginBottom: '20px'
+                marginBottom: '18px'
               }}>
                 "The urge of becoming an entrepreneur towards this field has effectively engaged us in trading and exporting all kinds of granites with strict quality standards and prompt time delivery."
               </blockquote>
 
-              <strong style={{ display: 'block', fontFamily: 'Cinzel', fontSize: '1.2rem', color: '#E0A82E' }}>
+              <strong style={{ display: 'block', fontFamily: 'Cinzel', fontSize: '1.15rem', color: '#E0A82E' }}>
                 P.R. GOVINDARAJAN
               </strong>
-              <span style={{ fontSize: '0.82rem', color: '#D9DCE3', textTransform: 'uppercase', letterSpacing: '1.5px' }}>
+              <span style={{ fontSize: '0.78rem', color: '#D9DCE3', textTransform: 'uppercase', letterSpacing: '1.5px' }}>
                 Founder & Managing Director
               </span>
             </div>
@@ -77,15 +77,15 @@ export default function AboutPage() {
               <h2 className="section-title">Your One-Stop Supermarket for All Granite Solutions</h2>
               <div className="title-line line-left"></div>
 
-              <p style={{ fontSize: '1.08rem', color: '#0B1F4B', lineHeight: 1.7, marginBottom: '16px' }}>
+              <p style={{ fontSize: '1rem', color: '#0B1F4B', lineHeight: 1.68, marginBottom: '14px' }}>
                 Incorporated in <strong>2019</strong> by <strong>Mr. P.R. Govindarajan</strong>, Blue Sky Stones was established to source and manufacture the most intricate models of gravestones, monuments, slabs, and architectural products.
               </p>
 
-              <p style={{ fontSize: '1rem', color: '#2A2D34', lineHeight: 1.7, marginBottom: '16px' }}>
+              <p style={{ fontSize: '0.95rem', color: '#2A2D34', lineHeight: 1.68, marginBottom: '14px' }}>
                 Operating from the granite hub of <strong>Tiruchengode in Tamil Nadu, India</strong>, our strategic partnerships with several carefully selected factories ensure exceptional quality control, timely sea container dispatches, and customized stone treatments including flaming, abrasive sandblasting, hand relief carving, and diamond finishing.
               </p>
 
-              <p style={{ fontSize: '1rem', color: '#2A2D34', lineHeight: 1.7, marginBottom: '28px' }}>
+              <p style={{ fontSize: '0.95rem', color: '#2A2D34', lineHeight: 1.68, marginBottom: '24px' }}>
                 We proudly serve memorial retailers, cemetery authorities, landscaping contractors, and stone distributors across Europe, the Americas, Asia-Pacific, and domestic markets.
               </p>
 
@@ -99,8 +99,8 @@ export default function AboutPage() {
           {/* 4 Pillars Grid */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '24px'
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+            gap: '20px'
           }}>
             {[
               {
