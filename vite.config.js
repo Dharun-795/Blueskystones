@@ -223,8 +223,11 @@ function serveLocalMedia() {
           fs.copyFileSync(pdfSrc, path.join(distDir, pdfName));
         }
 
-        // Write Cloudflare Pages SPA _redirects
-        fs.writeFileSync(path.join(distDir, '_redirects'), '/api/* /api/:splat 200\n/* /index.html 200\n', 'utf8');
+        // Ensure no _redirects file exists in dist/ (SPA routing is handled by wrangler.toml & worker/index.js)
+        const redirectsPath = path.join(distDir, '_redirects');
+        if (fs.existsSync(redirectsPath)) {
+          fs.unlinkSync(redirectsPath);
+        }
 
         // Remove any .zip files in dist/ so Cloudflare Pages 25 MiB per-file limit is never exceeded
         for (const entry of fs.readdirSync(distDir)) {
