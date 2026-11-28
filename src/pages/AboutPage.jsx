@@ -1,9 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Building2, Gem, 
-  Clock, Award, ArrowRight 
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { BrandEmblem } from '../components/BrandLogo';
 
 export default function AboutPage() {
@@ -12,143 +9,79 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <span className="section-tag tag-dark">COMPANY HERITAGE</span>
           <h1 className="page-hero-title">About Blue Sky Stones</h1>
           <p className="page-hero-subtitle">
-            Founded with a passion for world-class granite craftsmanship and seamless international export delivery.
+            Granite monument manufacturer and slab exporter founded in 2019 in Tiruchengode, Tamil Nadu.
           </p>
         </div>
       </section>
 
-      {/* Main Story - Marble White (#F7F5F0) */}
-      <section className="page-section-pad" style={{ padding: '75px 0', backgroundColor: '#F7F5F0' }}>
+      {/* Main Story */}
+      <section className="page-section">
         <div className="container">
-          
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-            gap: '36px',
-            alignItems: 'center',
-            marginBottom: '56px'
-          }}>
-            
-            {/* Medallion / Founder Box - Midnight Navy & Charcoal Granite with Royal Gold Border */}
-            <div className="founder-card" style={{
-              background: 'linear-gradient(135deg, #0B1F4B 0%, #2A2D34 100%)',
-              borderRadius: '24px',
-              padding: '34px 24px',
-              color: '#F7F5F0',
-              textAlign: 'center',
-              boxShadow: '0 20px 40px rgba(11, 31, 75, 0.2)',
-              border: '1px solid rgba(111, 163, 224, 0.3)'
-            }}>
-              <div style={{
-                width: '150px',
-                height: '150px',
-                margin: '0 auto 20px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              }}>
+          <div className="split-grid">
+            <div className="founder-card">
+              <div className="founder-emblem-box">
                 <BrandEmblem />
               </div>
 
-              <blockquote style={{
-                fontSize: '0.98rem',
-                fontStyle: 'italic',
-                color: '#F7F5F0',
-                lineHeight: 1.65,
-                marginBottom: '18px'
-              }}>
-                "The urge of becoming an entrepreneur towards this field has effectively engaged us in trading and exporting all kinds of granites with strict quality standards and prompt time delivery."
+              <blockquote className="founder-quote">
+                &ldquo;The urge of becoming an entrepreneur towards this field has effectively engaged us in trading and exporting all kinds of granites with strict quality standards and prompt time delivery.&rdquo;
               </blockquote>
 
-              <strong style={{ display: 'block', fontFamily: 'Cinzel', fontSize: '1.15rem', color: '#E0A82E' }}>
-                P.R. GOVINDARAJAN
-              </strong>
-              <span style={{ fontSize: '0.78rem', color: '#D9DCE3', textTransform: 'uppercase', letterSpacing: '1.5px' }}>
-                Founder & Managing Director
-              </span>
+              <strong className="founder-name">P.R. GOVINDARAJAN</strong>
+              <span className="founder-role">Founder &amp; Managing Director</span>
             </div>
 
-            {/* Story Details */}
-            <div>
-              <span className="section-tag">WHO WE ARE</span>
-              <h2 className="section-title">Your One-Stop Supermarket for All Granite Solutions</h2>
-              <div className="title-line line-left"></div>
+            <div className="split-copy">
+              <h2 className="section-title">Granite Monuments, Kerb Sets &amp; Slabs from South India</h2>
 
-              <p style={{ fontSize: '1rem', color: '#0B1F4B', lineHeight: 1.68, marginBottom: '14px' }}>
-                Incorporated in <strong>2019</strong> by <strong>Mr. P.R. Govindarajan</strong>, Blue Sky Stones was established to source and manufacture the most intricate models of gravestones, monuments, slabs, and architectural products.
+              <p className="body-copy">
+                Incorporated in <strong>2019</strong> by <strong>Mr. P.R. Govindarajan</strong>, Blue Sky Stones sources quarry blocks and manufactures gravestones, multi-piece kerb sets, gang-saw slabs, vases, lanterns, and carved memorials.
               </p>
 
-              <p style={{ fontSize: '0.95rem', color: '#2A2D34', lineHeight: 1.68, marginBottom: '14px' }}>
-                Operating from the granite hub of <strong>Tiruchengode in Tamil Nadu, India</strong>, our strategic partnerships with several carefully selected factories ensure exceptional quality control, timely sea container dispatches, and customized stone treatments including flaming, abrasive sandblasting, hand relief carving, and diamond finishing.
+              <p className="body-copy">
+                Operating from <strong>Tiruchengode in Tamil Nadu, India</strong>, we work with partner quarries and processing plants across Tamil Nadu and Andhra Pradesh to handle block sawing, diamond polishing, flaming, abrasive sandblasting, hand relief carving, and sea container packing.
               </p>
 
-              <p style={{ fontSize: '0.95rem', color: '#2A2D34', lineHeight: 1.68, marginBottom: '24px' }}>
-                We proudly serve memorial retailers, cemetery authorities, landscaping contractors, and stone distributors across Europe, the Americas, Asia-Pacific, and domestic markets.
+              <p className="body-copy">
+                We supply memorial retailers, cemetery authorities, stone yards, and wholesale distributors across Europe, the UK, North America, Australia, and India.
               </p>
 
-              <Link to="/contact" className="btn btn-gold">
-                Connect With Us for Your Projects <ArrowRight size={15} />
-              </Link>
+              <div className="action-row">
+                <Link to="/contact" className="btn btn-gold">
+                  Request an Export Quote <ArrowRight size={15} />
+                </Link>
+              </div>
             </div>
-
           </div>
 
-          {/* 4 Pillars Grid */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
-            gap: '20px'
-          }}>
+          {/* 4 Pillars Grid (Clean Typography, No Decorative Icons) */}
+          <div className="cards-grid-4">
             {[
               {
-                icon: <Gem size={28} />,
-                color: '#E0A82E',
-                title: 'Pure Natural Granites',
-                desc: 'Absolute Black, Paradiso, Indian Aurora, Vizag Blue, Quartzite, and exotic multi-color granites sourced directly.'
+                title: 'South Indian Granite Varieties',
+                desc: 'Absolute Black, Paradiso, Indian Aurora, Vizag Blue, Quartzite, and multi-colour blocks sourced from regional quarries.'
               },
               {
-                icon: <Building2 size={28} />,
-                color: '#1F4FA3',
-                title: 'Custom CAD Modeling',
-                desc: 'Full custom 2D & 3D architectural drawing support tailored to exact client dimensions prior to cutting.'
+                title: '2D & 3D CAD Shop Drawings',
+                desc: 'Shop drawings prepared to client dimensions and cemetery regulations before cutting begins.'
               },
               {
-                icon: <Clock size={28} />,
-                color: '#E0A82E',
-                title: 'Punctual Delivery',
-                desc: 'Direct container port coordination from Chennai, Tuticorin, and Krishnapatnam for on-time global transit.'
+                title: 'Three East & South Coast Ports',
+                desc: 'Container loading and customs clearance through Chennai, Tuticorin, and Krishnapatnam ports.'
               },
               {
-                icon: <Award size={28} />,
-                color: '#1F4FA3',
-                title: '100% Satisfaction',
-                desc: 'Strict quality inspections verifying flawless polish, zero cracks, and perfect edge alignments on every shipment.'
+                title: 'Dry-Fit & Crate Inspection',
+                desc: 'Every multi-piece monument set is dry-assembled on the factory floor before packing into ISPM-15 timber crates.'
               }
             ].map((pillar) => (
-              <div
-                key={pillar.title}
-                style={{
-                  background: '#FFFFFF',
-                  borderRadius: '16px',
-                  border: '1.5px solid #D9DCE3',
-                  padding: '24px',
-                  boxShadow: '0 4px 14px rgba(11, 31, 75, 0.05)'
-                }}
-              >
-                <div style={{ color: pillar.color, marginBottom: '12px' }}>{pillar.icon}</div>
-                <h4 style={{ fontFamily: 'Cinzel', fontSize: '1.1rem', color: '#0B1F4B', fontWeight: 800, marginBottom: '8px' }}>
-                  {pillar.title}
-                </h4>
-                <p style={{ fontSize: '0.86rem', color: '#2A2D34', lineHeight: 1.6 }}>
-                  {pillar.desc}
-                </p>
+              <div key={pillar.title} className="info-card">
+                <h3 className="card-title">{pillar.title}</h3>
+                <p className="card-desc">{pillar.desc}</p>
               </div>
             ))}
           </div>
-
         </div>
       </section>
     </div>

@@ -129,114 +129,16 @@ const CSS = `@import url('https://fonts.googleapis.com/css2?family=Inter:wght@40
  * without altering the current layout or color theme.
  */
 export function FlooScrollController() {
-  const location = useLocation();
-
   useEffect(() => {
-    let rafId = 0;
-    let sT = window.scrollY;
-    let sC = window.scrollY;
-
-    // 1. Bidirectional Damped Scroll Physics for Hero Wallpaper (keeps hero text & content 100% visible and sharp)
-    const updateHeroScroll = () => {
-      sT = window.scrollY;
-      sC += (sT - sC) * 0.14;
-      if (Math.abs(sT - sC) < 0.15) sC = sT;
-
-      const heroSection = document.querySelector('[data-floo-hero]');
-      const heroContent = document.querySelector('[data-floo-hero-content]');
-      const heroHint = document.querySelector('[data-floo-hero-hint]');
-      const heroLayers = document.querySelectorAll('[data-floo-hero-bg]');
-
-      if (heroSection) {
-        const progress = Math.min(1, Math.max(0, sC / 520));
-        const eased = 1 - Math.pow(1 - progress, 3);
-
-        // Keep top hero text, search bar, and stats 100% visible & crisp on both mobile and desktop
-        if (heroContent) {
-          heroContent.style.transform = 'none';
-          heroContent.style.opacity = '1';
-          heroContent.style.filter = 'none';
-        }
-        if (heroHint) {
-          const hintOpacity = Math.max(0, 1 - progress * 4.5);
-          heroHint.style.opacity = hintOpacity.toFixed(3);
-        }
-        heroLayers.forEach((layer) => {
-          const isActive = layer.getAttribute('data-active') === 'true';
-          const baseScale = isActive ? 1.02 : 1;
-          layer.style.transform = `scale(${(baseScale + 0.05 * eased).toFixed(4)})`;
-        });
-      }
-
-      if (Math.abs(sT - sC) >= 0.15) {
-        rafId = requestAnimationFrame(updateHeroScroll);
-      } else {
-        rafId = 0;
-      }
-    };
-
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = requestAnimationFrame(updateHeroScroll);
-      }
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    updateHeroScroll();
-
-    // 2. Continuous Bidirectional Scroll Reveal (Never hides any element that is partially on screen)
-    const observedSet = new WeakSet();
-    const io = new IntersectionObserver(
-      (entries) => {
-        const vh = window.innerHeight;
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('floo-revealed');
-          } else {
-            const rect = entry.boundingClientRect;
-            // Only reset when completely outside the viewport so content never vanishes while being read
-            if (rect.bottom < -24 || rect.top > vh + 24) {
-              entry.target.classList.remove('floo-revealed');
-            }
-          }
-        });
-      },
-      { threshold: 0, rootMargin: '40px 0px 40px 0px' }
-    );
-
-    const registerTargets = () => {
-      const targets = Array.from(
-        document.querySelectorAll('.product-card-clean, .section-header, [data-floo-reveal]')
-      );
-      const vh = window.innerHeight;
-      targets.forEach((el, idx) => {
-        if (observedSet.has(el)) return;
-        observedSet.add(el);
-        el.classList.add('floo-will-reveal');
-        el.style.setProperty('--floo-delay', `${(idx % 4) * 45}ms`);
-        const rect = el.getBoundingClientRect();
-        if (rect.top < vh * 0.94 && rect.bottom > 0) {
-          el.classList.add('floo-revealed');
-        }
-        io.observe(el);
-      });
-    };
-
-    registerTargets();
-
-    // Watch for dynamically filtered/loaded cards (e.g. changing category tabs or clicking Load Next)
-    const mo = new MutationObserver(() => {
-      registerTargets();
+    // Ensure any legacy reveal classes remain 100% visible without scroll-fade or blur
+    const targets = document.querySelectorAll('.floo-will-reveal, [data-floo-hero-content]');
+    targets.forEach((el) => {
+      el.classList.add('floo-revealed');
+      (el as HTMLElement).style.opacity = '1';
+      (el as HTMLElement).style.filter = 'none';
+      (el as HTMLElement).style.transform = 'none';
     });
-    mo.observe(document.body, { childList: true, subtree: true });
-
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
-      io.disconnect();
-      mo.disconnect();
-    };
-  }, [location.pathname]);
+  });
 
   return null;
 }
