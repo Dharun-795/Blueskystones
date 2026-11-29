@@ -37,9 +37,17 @@ export default function ContactPage() {
       message: message || 'Please provide pricing, available granite colors, and export shipment timeline.'
     };
 
+    // Automatically detect the matching *.workers.dev subdomain for blueskystones-mail
+    const dynamicWorkerUrl =
+      typeof window !== 'undefined' && window.location.hostname.endsWith('.workers.dev')
+        ? `https://blueskystones-mail.${window.location.hostname.split('.').slice(1).join('.')}`
+        : null;
+
     // Dedicated separate Cloudflare Worker instance URL (plus custom domain route fallback)
     const workerEndpoints = [
       import.meta.env.VITE_EMAIL_WORKER_URL,
+      dynamicWorkerUrl,
+      'https://blueskystones-mail.dharun795.workers.dev',
       'https://blueskystones-mail.vdharun795.workers.dev',
       '/api/send-email'
     ].filter(Boolean);

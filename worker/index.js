@@ -1,7 +1,10 @@
 const TO_EMAIL = "info@blueskystones.com";
 const ENVELOPE_DOMAIN_EMAIL = "noreply@blueskystones.com";
 const SENDER_LABEL = "Blueskystones web form";
-const SITE_ASSET_BASE = "https://blueskystones.vdharun795.workers.dev";
+
+// Direct CDN links to your transparent PNG emblem and banner pushed to your GitHub repo
+const LOGO_EMBLEM_URL = "https://raw.githubusercontent.com/Dharun-795/Blueskystones/main/assets/logo-emblem.png";
+const LOGO_BANNER_URL = "https://raw.githubusercontent.com/Dharun-795/Blueskystones/main/assets/logo-banner.png";
 
 function buildProfessionalEmailHtml({
   name,
@@ -13,8 +16,8 @@ function buildProfessionalEmailHtml({
   isTest = false
 }) {
   const year = new Date().getFullYear();
-  const logoEmblemUrl = `${SITE_ASSET_BASE}/assets/logo-emblem.jpg`;
-  const logoBannerUrl = `${SITE_ASSET_BASE}/assets/logo-banner.png`;
+  const logoEmblemUrl = LOGO_EMBLEM_URL;
+  const logoBannerUrl = LOGO_BANNER_URL;
   const submittedDate = new Date().toUTCString();
 
   return `<!DOCTYPE html>
