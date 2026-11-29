@@ -260,7 +260,7 @@ function processBannerImage(src) {
 }
 
 export function BrandEmblem({ style, className, alt = 'Blue Sky Stones Emblem' }) {
-  const defaultSrc = '/assets/logo-emblem.jpg?v=2';
+  const defaultSrc = '/assets/logo-emblem.png';
   const [src, setSrc] = useState(cachedEmblemUrl || defaultSrc);
 
   useEffect(() => {
@@ -281,6 +281,7 @@ export function BrandEmblem({ style, className, alt = 'Blue Sky Stones Emblem' }
         height: '100%',
         objectFit: 'contain',
         display: 'block',
+        mixBlendMode: 'multiply',
         ...style
       }}
     />
@@ -288,7 +289,7 @@ export function BrandEmblem({ style, className, alt = 'Blue Sky Stones Emblem' }
 }
 
 export function BrandBanner({ style, className, alt = 'Blue Sky Stones - Premium Granite Solutions' }) {
-  const defaultSrc = '/assets/logo-banner.png?v=2';
+  const defaultSrc = '/assets/logo-banner.png';
   const [src, setSrc] = useState(cachedBannerUrl || defaultSrc);
 
   useEffect(() => {
@@ -307,6 +308,7 @@ export function BrandBanner({ style, className, alt = 'Blue Sky Stones - Premium
       style={{
         objectFit: 'contain',
         display: 'block',
+        mixBlendMode: 'multiply',
         ...style
       }}
     />
