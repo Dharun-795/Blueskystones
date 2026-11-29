@@ -1,18 +1,6 @@
 name = "blueskystones"
-main = "worker/index.js"
 compatibility_date = "2025-02-01"
 
 [assets]
 directory = "./dist"
-binding = "ASSETS"
 not_found_handling = "single-page-application"
-
-[vars]
-TO_EMAIL = "info@blueskystones.com"
-FROM_EMAIL = "inquiry@blueskystones.com"
-
-# Native Cloudflare Email Routing binding (delivers directly to info@blueskystones.com)
-[[send_email]]
-name = "SEND_EMAIL"
-destination_address = "info@blueskystones.com"
-

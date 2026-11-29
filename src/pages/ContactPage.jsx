@@ -37,20 +37,41 @@ export default function ContactPage() {
       message: message || 'Please provide pricing, available granite colors, and export shipment timeline.'
     };
 
-    const workerUrl = import.meta.env.VITE_EMAIL_WORKER_URL || '/api/send-email';
+    // Dedicated separate Cloudflare Worker instance URL (plus custom domain route fallback)
+    const workerEndpoints = [
+      import.meta.env.VITE_EMAIL_WORKER_URL,
+      'https://blueskystones-mail.vdharun795.workers.dev',
+      '/api/send-email'
+    ].filter(Boolean);
 
     try {
-      const response = await fetch(workerUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      });
+      let delivered = false;
+      let lastError = 'Worker endpoint not reachable';
 
-      const data = await response.json().catch(() => ({}));
+      for (const endpoint of workerEndpoints) {
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
 
-      if (response.ok && data.success) {
+          const data = await response.json().catch(() => ({}));
+          if (response.ok && data.success) {
+            delivered = true;
+            break;
+          }
+          if (data.error) {
+            lastError = data.error;
+          }
+        } catch (err) {
+          lastError = err.message || lastError;
+        }
+      }
+
+      if (delivered) {
         setSubmitted(true);
         setName('');
         setPhone('');
@@ -58,7 +79,7 @@ export default function ContactPage() {
         setItemRef('');
         setMessage('');
       } else {
-        throw new Error(data.error || 'Worker endpoint not reachable');
+        throw new Error(lastError);
       }
     } catch {
       const subject = encodeURIComponent(`Blue Sky Stones Inquiry - ${category} - ${name}`);

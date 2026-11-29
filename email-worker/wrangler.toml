@@ -1,0 +1,11 @@
+name = "blueskystones-mail"
+main = "worker.js"
+compatibility_date = "2025-02-01"
+
+[vars]
+TO_EMAIL = "info@blueskystones.com"
+FROM_EMAIL = "inquiry@blueskystones.com"
+
+[[send_email]]
+name = "SEND_EMAIL"
+destination_address = "info@blueskystones.com"
