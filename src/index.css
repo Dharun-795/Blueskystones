@@ -237,7 +237,7 @@ button, input, select, textarea {
    ========================================================================== */
 
 .top-announcement {
-  background: var(--midnight-navy);
+  background: #114B86;
   color: var(--marble-white);
   font-size: 0.78rem;
   padding: 7px 0;
@@ -808,7 +808,7 @@ button, input, select, textarea {
 
 .page-hero {
   background:
-    linear-gradient(160deg, rgba(18, 96, 174, 0.78) 0%, rgba(28, 120, 204, 0.74) 50%, rgba(15, 84, 156, 0.80) 100%),
+    linear-gradient(160deg, rgba(18, 96, 174, 0.56) 0%, rgba(28, 120, 204, 0.52) 50%, rgba(15, 84, 156, 0.58) 100%),
     url('/slabs  tiles and colours and rough blocks/Paradiso.JPG');
   background-size: cover;
   background-position: center;
