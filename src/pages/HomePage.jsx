@@ -53,7 +53,7 @@ export default function HomePage() {
             key={slide.src}
             className="home-hero-bg"
             style={{
-              backgroundImage: `linear-gradient(rgba(11, 31, 75, 0.82), rgba(11, 31, 75, 0.84)), url('${slide.src}')`,
+              backgroundImage: `linear-gradient(160deg, rgba(18, 96, 174, 0.76) 0%, rgba(28, 120, 204, 0.72) 50%, rgba(15, 84, 156, 0.78) 100%), url('${slide.src}')`,
               opacity: activeSlide === index ? 1 : 0
             }}
           />
