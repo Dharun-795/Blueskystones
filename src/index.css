@@ -237,7 +237,8 @@ button, input, select, textarea {
    ========================================================================== */
 
 .top-announcement {
-  background: #2378C7;
+  background: linear-gradient(160deg, #1260AE 0%, #1C78CC 50%, #0F549C 100%);
+  background-color: #1668B8;
   color: var(--marble-white);
   font-size: 0.78rem;
   padding: 7px 0;
