@@ -4,6 +4,7 @@ import { ArrowRight, Eye } from 'lucide-react';
 import { CATALOG } from '../data/catalog';
 import ProductModal from '../components/ProductModal';
 import BufferedImage from '../components/BufferedImage';
+import ManufacturingVideo from '../components/ManufacturingVideo';
 
 export default function FactoryPage() {
   const factoryData = CATALOG.find(c => c.id === 'factory_machinery');
@@ -24,6 +25,17 @@ export default function FactoryPage() {
       {/* Main Info Section */}
       <section className="page-section">
         <div className="container">
+          {/* Lead Manufacturing Operations Video */}
+          <div className="factory-video-block">
+            <div className="section-header">
+              <h2 className="section-title">Manufacturing Process in Action</h2>
+              <p className="section-desc">
+                Block sawing, diamond polishing, and stone finishing inside our Tamil Nadu processing facility.
+              </p>
+            </div>
+            <ManufacturingVideo />
+          </div>
+
           <div className="split-grid">
             <div className="split-copy">
               <h2 className="section-title">Machinery, Dry-Fit Inspection &amp; Export Crating</h2>

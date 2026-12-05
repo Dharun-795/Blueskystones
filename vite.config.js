@@ -271,13 +271,38 @@ function serveLocalMedia() {
             '.webp': 'image/webp',
             '.gif': 'image/gif',
             '.svg': 'image/svg+xml',
+            '.mp4': 'video/mp4',
+            '.webm': 'video/webm',
             '.json': 'application/json',
             '.pdf': 'application/pdf',
             '.zip': 'application/zip',
             '.csv': 'text/csv',
           };
           if (mimeTypes[ext]) {
+            const stat = fs.statSync(filePath);
+            const fileSize = stat.size;
+            const range = req.headers.range;
+
+            if (range && (ext === '.mp4' || ext === '.webm')) {
+              const parts = range.replace(/bytes=/, '').split('-');
+              const start = parseInt(parts[0], 10);
+              const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
+              const chunkSize = (end - start) + 1;
+              res.writeHead(206, {
+                'Content-Range': `bytes ${start}-${end}/${fileSize}`,
+                'Accept-Ranges': 'bytes',
+                'Content-Length': chunkSize,
+                'Content-Type': mimeTypes[ext],
+                'Cache-Control': 'no-store, no-cache, must-revalidate'
+              });
+              return fs.createReadStream(filePath, { start, end }).pipe(res);
+            }
+
             res.setHeader('Content-Type', mimeTypes[ext]);
+            res.setHeader('Content-Length', fileSize);
+            if (ext === '.mp4' || ext === '.webm') {
+              res.setHeader('Accept-Ranges', 'bytes');
+            }
             res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
             return fs.createReadStream(filePath).pipe(res);
           }

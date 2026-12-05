@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Search, ArrowRight, Mail } from 'lucide-react';
 import { CATALOG, ALL_PRODUCTS } from '../data/catalog';
 import BufferedImage from '../components/BufferedImage';
+import ManufacturingVideo from '../components/ManufacturingVideo';
 
 const HERO_WALLPAPERS = [
   {
@@ -174,8 +175,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* PRODUCT LINES */}
+      {/* MANUFACTURING FILM SHOWCASE */}
       <section className="page-section section-alt">
+        <div className="container">
+          <div className="video-section-header">
+            <div>
+              <h2 className="section-title">Inside Our Tiruchengode Manufacturing Floor</h2>
+              <p className="section-desc">
+                Watch raw South Indian granite blocks sawn, diamond-polished, and prepared for export container dispatch.
+              </p>
+            </div>
+            <Link to="/factory" className="btn btn-outline-blue">
+              Factory &amp; Equipment <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <ManufacturingVideo />
+        </div>
+      </section>
+
+      {/* PRODUCT LINES */}
+      <section className="page-section">
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">Granite Product Lines</h2>
@@ -226,7 +246,7 @@ export default function HomePage() {
       </section>
 
       {/* STONE WORKMANSHIP & FINISHES */}
-      <section className="page-section">
+      <section className="page-section section-alt">
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">Stone Finishing &amp; Workmanship</h2>
