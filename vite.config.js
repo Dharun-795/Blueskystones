@@ -158,6 +158,43 @@ function syncCatalogFromDisk() {
     if (currentContent !== fileContent) {
       fs.writeFileSync(catalogPath, fileContent, 'utf8');
     }
+
+    // Keep public/sitemap.xml synced with active category routes
+    const publicDir = path.resolve(__dirname, 'public');
+    if (!fs.existsSync(publicDir)) {
+      fs.mkdirSync(publicDir, { recursive: true });
+    }
+    const sitemapPath = path.join(publicDir, 'sitemap.xml');
+    const siteUrl = 'https://blueskystones.com';
+    const staticRoutes = [
+      { path: '/', changefreq: 'weekly', priority: '1.0' },
+      { path: '/catalog', changefreq: 'weekly', priority: '0.9' },
+      { path: '/products', changefreq: 'weekly', priority: '0.9' },
+      { path: '/craftsmanship', changefreq: 'monthly', priority: '0.8' },
+      { path: '/factory', changefreq: 'monthly', priority: '0.8' },
+      { path: '/about', changefreq: 'monthly', priority: '0.8' },
+      { path: '/contact', changefreq: 'monthly', priority: '0.8' },
+    ];
+    const categoryRoutes = catalogData.map((cat) => ({
+      path: `/products/${cat.id}`,
+      changefreq: cat.id === 'factory_machinery' ? 'monthly' : 'weekly',
+      priority: cat.id === 'factory_machinery' ? '0.7' : '0.8',
+    }));
+    const allRoutes = [...staticRoutes, ...categoryRoutes];
+    const existingSitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
+    const existingLocs = [...existingSitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+    const targetLocs = allRoutes.map((r) => `${siteUrl}${r.path}`);
+    if (existingLocs.join('|') !== targetLocs.join('|')) {
+      const today = new Date().toISOString().slice(0, 10);
+      const urlsXml = allRoutes
+        .map(
+          (r) =>
+            `  <url>\n    <loc>${siteUrl}${r.path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`
+        )
+        .join('\n');
+      const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlsXml}\n</urlset>\n`;
+      fs.writeFileSync(sitemapPath, sitemapXml, 'utf8');
+    }
   } catch {
     // Ignore sync errors
   }

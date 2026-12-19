@@ -5,6 +5,7 @@ import AnimatedWaveFooter from '@/components/ui/animated-wave-footer';
 import FloatingActions from './components/FloatingActions';
 import HeroOneDemo from '@/components/ui/demo';
 import { FlooScrollController } from '@/components/ui/floo-landing-scroll';
+import SeoManager from './components/SeoManager';
 
 import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
@@ -17,6 +18,7 @@ import CatalogPage from './pages/CatalogPage';
 export default function App() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <SeoManager />
       <FlooScrollController />
       <Navbar />
       <main style={{ flex: 1 }}>

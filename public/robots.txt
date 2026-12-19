@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /hero-demo
+
+Sitemap: https://blueskystones.com/sitemap.xml
